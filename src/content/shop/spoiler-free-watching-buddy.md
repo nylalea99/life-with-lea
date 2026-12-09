@@ -4,7 +4,7 @@ description: "An AI prompt pack that keeps your favourite show spoiler-free — 
 pubDate: 2026-12-09
 type: digital
 price: "€5"
-stripePriceId: "price_1UkkUMJNvhn71hgzjtaVfRdK"
+stripePriceId: "price_1UkloNJ7wYGIrup9AC4Iih1T"
 downloadUrl: "/downloads/spoiler-free-watching-buddy-05dce8a8.md"
 image: "/images/shop/spoiler-free-watching-buddy.svg"
 badge: "New"

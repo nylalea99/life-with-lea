@@ -4,7 +4,7 @@ description: "A guided setup conversation that turns your answers into a persona
 pubDate: 2026-12-09
 type: digital
 price: "€5"
-stripePriceId: "price_1UkkUXJNvhn71hgzGyKG7Vq3"
+stripePriceId: "price_1UkloNJ7wYGIrup9PVoqyEIO"
 downloadUrl: "/downloads/ai-buddy-setup-6c6f92e5.md"
 image: "/images/shop/ai-buddy-setup.svg"
 badge: "New"
