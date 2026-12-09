@@ -1,0 +1,69 @@
+<svg viewBox="0 0 1200 900" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="cardGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4E294F" />
+      <stop offset="100%" stop-color="#342139" />
+    </linearGradient>
+    <linearGradient id="bgGlow2" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B7A0BD" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#B7A0BD" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="900" fill="#F6F0E8" />
+  <circle cx="180" cy="160" r="300" fill="url(#bgGlow2)" />
+  <circle cx="1060" cy="760" r="280" fill="url(#bgGlow2)" />
+
+  <!-- sparkles -->
+  <g fill="#794B59">
+    <path d="M 980 180 L 988 202 L 1010 210 L 988 218 L 980 240 L 972 218 L 950 210 L 972 202 Z" />
+    <path d="M 150 560 L 158 580 L 178 588 L 158 596 L 150 616 L 142 596 L 122 588 L 142 580 Z" />
+  </g>
+
+  <!-- profile card -->
+  <rect x="300" y="190" width="600" height="400" rx="28" fill="url(#cardGrad2)" />
+  <rect x="300" y="190" width="600" height="400" rx="28" fill="none" stroke="#B7A0BD" stroke-opacity="0.35" stroke-width="2" />
+
+  <!-- avatar circle + name lines -->
+  <circle cx="390" cy="270" r="34" fill="#F6F0E8" />
+  <path d="M 362 296 C 362 280 374 270 390 270 C 406 270 418 280 418 296 Z" fill="#4E294F" />
+  <g fill="#D5BECF">
+    <rect x="445" y="256" width="210" height="18" rx="9" />
+    <rect x="445" y="284" width="140" height="14" rx="7" opacity="0.75" />
+  </g>
+
+  <!-- three "mode" pills, echoing do it for me / work with me / guide me -->
+  <g font-family="DM Sans, system-ui, sans-serif" font-size="18" font-weight="600">
+    <rect x="340" y="350" width="150" height="48" rx="24" fill="#F6F0E8" />
+    <text x="415" y="380" text-anchor="middle" fill="#4E294F">Do it for me</text>
+
+    <rect x="510" y="350" width="170" height="48" rx="24" fill="#D5BECF" />
+    <text x="595" y="380" text-anchor="middle" fill="#4E294F">Work with me</text>
+
+    <rect x="700" y="350" width="150" height="48" rx="24" fill="#F6F0E8" opacity="0.85" />
+    <text x="775" y="380" text-anchor="middle" fill="#4E294F">Guide me</text>
+  </g>
+
+  <!-- checklist lines -->
+  <g>
+    <circle cx="358" cy="460" r="10" fill="none" stroke="#F6F0E8" stroke-width="4" />
+    <path d="M 353 460 L 357 464 L 364 455" stroke="#F6F0E8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="384" y="451" width="280" height="18" rx="9" fill="#F6F0E8" opacity="0.85" />
+
+    <circle cx="358" cy="510" r="10" fill="none" stroke="#F6F0E8" stroke-width="4" />
+    <path d="M 353 510 L 357 514 L 364 505" stroke="#F6F0E8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <rect x="384" y="501" width="220" height="18" rx="9" fill="#F6F0E8" opacity="0.6" />
+  </g>
+
+  <!-- handwritten accent -->
+  <text x="240" y="640" text-anchor="middle" font-family="Caveat, cursive" font-size="40" fill="#794B59" transform="rotate(-5 240 640)">your ai, your way</text>
+
+  <!-- label -->
+  <text x="600" y="665" text-anchor="middle" font-family="DM Sans, system-ui, sans-serif" font-size="20" letter-spacing="4" fill="#794B59" font-weight="600">AI PROMPT PACK &#183; CHATGPT &amp; CLAUDE</text>
+
+  <!-- title -->
+  <text x="600" y="730" text-anchor="middle" font-family="'Cormorant Garamond', Georgia, serif" font-size="68" font-weight="600" fill="#4E294F">AI Buddy Setup</text>
+
+  <!-- divider -->
+  <rect x="570" y="765" width="60" height="3" fill="#4E294F" />
+</svg>

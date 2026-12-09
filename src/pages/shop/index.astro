@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import HandwrittenNote from '../../components/HandwrittenNote.astro';
+import { getCollection } from 'astro:content';
+
+const allProducts = (await getCollection('shop')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const digital = allProducts.filter(p => p.data.type === 'digital');
+const affiliate = allProducts.filter(p => p.data.type === 'affiliate');
+---
+
+<BaseLayout title="Shop" description="Digital downloads and the things Lea actually uses and recommends.">
+  <section class="max-w-7xl mx-auto px-6 lg:px-8 py-16 lg:py-20">
+    <h1 class="font-heading text-5xl lg:text-7xl font-semibold text-plum mb-3">Shop</h1>
+    <p class="text-espresso/80 text-lg max-w-xl">Digital downloads and the things Lea actually uses and recommends.</p>
+  </section>
+
+  {digital.length > 0 && (
+    <section class="max-w-7xl mx-auto px-6 lg:px-8 py-10 lg:py-14">
+      <SectionHeading title="Digital downloads" subtitle="Templates, guides and prompt packs — instant delivery." />
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+        {digital.map(product => (
+          <ProductCard
+            title={product.data.title}
+            description={product.data.description}
+            href={`/shop/${product.id}`}
+            image={product.data.image}
+            type={product.data.type}
+            price={product.data.price}
+            badge={product.data.badge}
+          />
+        ))}
+      </div>
+    </section>
+  )}
+
+  {affiliate.length > 0 && (
+    <section class="bg-mauve/20 py-16 lg:py-20 mt-10">
+      <div class="max-w-7xl mx-auto px-6 lg:px-8">
+        <SectionHeading title="Lea's picks" subtitle="Things worth buying, found while out in the world." />
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-10">
+          {affiliate.map(product => (
+            <ProductCard
+              title={product.data.title}
+              description={product.data.description}
+              href={`/shop/${product.id}`}
+              image={product.data.image}
+              type={product.data.type}
+              price={product.data.price}
+              badge={product.data.badge}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {allProducts.length === 0 && (
+    <section class="max-w-7xl mx-auto px-6 lg:px-8 py-20 text-center">
+      <p class="font-heading text-2xl text-espresso/60 italic">Coming soon — worth the wait.</p>
+      <HandwrittenNote text="worth the wait" />
+    </section>
+  )}
+</BaseLayout>

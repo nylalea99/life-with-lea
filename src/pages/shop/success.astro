@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Order confirmed" description="Thanks for your purchase.">
+  <section class="max-w-2xl mx-auto px-6 lg:px-8 py-20 lg:py-28 text-center">
+    <div id="order-status">
+      <p class="font-heading text-2xl text-espresso/70 italic">Confirming your order&hellip;</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const statusEl = document.getElementById('order-status');
+  const sessionId = new URLSearchParams(window.location.search).get('session_id');
+
+  function escapeHtml(value: string) {
+    return value.replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[char] as string));
+  }
+
+  async function loadOrder() {
+    if (!statusEl) return;
+
+    if (!sessionId) {
+      statusEl.innerHTML =
+        '<p class="text-espresso/70">We couldn\'t find your order. If you were just charged, check your email receipt and get in touch.</p>';
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/order?session_id=${encodeURIComponent(sessionId)}`);
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Something went wrong confirming your order.');
+
+      statusEl.innerHTML = `
+        <h1 class="font-heading text-4xl font-semibold text-plum mb-4">Thank you!</h1>
+        <p class="text-espresso/70 mb-8">Your purchase is confirmed — here's your download.</p>
+        <a href="${escapeHtml(data.downloadUrl)}" class="inline-flex items-center gap-2 bg-wine text-white font-medium px-6 py-3 rounded-full hover:bg-plum transition" download>Download now</a>
+      `;
+    } catch (err) {
+      statusEl.innerHTML = `<p class="text-espresso/70">${escapeHtml(err instanceof Error ? err.message : 'Something went wrong confirming your order.')}</p>`;
+    }
+  }
+
+  loadOrder();
+</script>
