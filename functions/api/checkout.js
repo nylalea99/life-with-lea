@@ -44,7 +44,8 @@ export async function onRequestPost(context) {
 
   const session = await stripeRes.json();
   if (!stripeRes.ok) {
-    return json({ error: session.error?.message || 'Could not start checkout.' }, 502);
+    console.error('Stripe checkout session creation failed', JSON.stringify(session));
+    return json({ error: session.error?.message || 'Could not start checkout.' }, 400);
   }
 
   return json({ url: session.url });
